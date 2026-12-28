@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2027 ChatGPT Pro 100 (5x) vs Pro 200 (20x) 与 Codex 额度测算器</title>
+  <meta name="description" content="免费纯前端测算 2027 ChatGPT Plus、Pro 100 (5x) 与 Pro 200 (20x) 的 Codex 共享额度窗口与月成本对比，附 2027 透明比价表与企业数电普票报销流程。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://steadflow.github.io/codex-quota-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="2027 ChatGPT Pro 100 (5x) vs Pro 200 (20x) 与 Codex 额度测算器">
+  <meta property="og:description" content="免费纯前端测算 2027 ChatGPT Plus、Pro 100 (5x) 与 Pro 200 (20x) 的 Codex 共享额度窗口与月成本对比，附 2027 透明比价表与企业数电普票报销流程。">
+  <meta property="og:url" content="https://steadflow.github.io/codex-quota-calculator/">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "2027 ChatGPT Pro 100/200 与 Codex 共享配额测算器", "url": "https://steadflow.github.io/codex-quota-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "inLanguage": "zh-CN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Pro 100 (5x) 和 Pro 200 (20x) 可以直接充到我原来的 ChatGPT 账号吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。全程本人原账号免密覆盖开通，原有聊天记录、Projects 与 Codex 历史完整保留，不需要共享号或拼车号。"}}, {"@type": "Question", "name": "Pro 200 (20x) 新客户有限购吗？", "acceptedAnswer": {"@type": "Answer", "text": "没有限制。2027 现行规则确认 Pro 200 纯新客与老客均可无限制正常开通，不含票 ¥1,280/月，含票 ¥1,360/月。"}}, {"@type": "Question", "name": "充值未成功或未到账怎么处理？", "acceptedAnswer": {"@type": "Answer", "text": "按月覆盖式开通，如出现充值未成功或未到账，承诺 100% 原路全额退款。"}}]}</script>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --ok: #047857;
+  --ok-bg: #ecfdf5;
+  --warn: #b45309;
+  --warn-bg: #fffbeb;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 24px 18px 64px; }
+header.hero { background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, var(--accent) 160%); color: #fff; border-radius: 18px; padding: 28px 26px; margin-bottom: 22px; }
+.badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.14); color: #e2e8f0; margin-bottom: 10px; }
+header.hero h1 { margin: 0 0 10px; font-size: clamp(22px, 3.2vw, 30px); line-height: 1.3; }
+header.hero p { margin: 0; color: #cbd5e1; font-size: 15px; max-width: 780px; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 14px; border: 1px solid transparent; cursor: pointer; transition: transform .12s ease, opacity .12s ease; }
+.btn:hover { text-decoration: none; transform: translateY(-1px); }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.28); }
+.btn-outline { background: var(--surface); color: var(--ink); border-color: var(--border); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; margin-bottom: 20px; box-shadow: 0 1px 2px rgba(15,23,42,.04); }
+.card h2 { margin: 0 0 12px; font-size: 20px; line-height: 1.35; }
+.card h3 { margin: 16px 0 8px; font-size: 16px; }
+.muted { color: var(--muted); font-size: 14px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.field label { font-size: 13px; font-weight: 600; color: var(--ink); }
+.field input, .field select { padding: 9px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 14px; background: #fff; color: var(--ink); }
+.result-box { background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent); border-radius: 12px; padding: 16px 18px; margin-top: 12px; }
+.kpi { font-size: 24px; font-weight: 800; color: var(--accent); margin: 2px 0 6px; }
+.pill-ok { display: inline-block; background: var(--ok-bg); color: var(--ok); font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
+.pill-warn { display: inline-block; background: var(--warn-bg); color: var(--warn); font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
+.table-shell { container-type: inline-size; width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { background: #f8fafc; font-weight: 700; color: #334155; white-space: nowrap; }
+tr.highlight td { background: var(--accent-soft); font-weight: 600; }
+@container (max-width: 580px) {
+  table.responsive thead { display: none; }
+  table.responsive tr { display: block; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; padding: 8px 12px; background: #fff; }
+  table.responsive td { display: flex; justify-content: space-between; gap: 12px; border: 0; padding: 5px 0; text-align: right; }
+  table.responsive td::before { content: attr(data-label); font-weight: 600; color: var(--muted); text-align: left; }
+}
+.step-list { padding-left: 18px; margin: 8px 0 0; }
+.step-list li { margin-bottom: 8px; }
+.copy-box { width: 100%; min-height: 150px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; }
+.faq-item { border-top: 1px solid var(--border); padding: 12px 0; }
+.faq-item:first-of-type { border-top: 0; }
+.faq-item strong { display: block; margin-bottom: 4px; }
+footer { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <span class="badge">2027 免费纯前端工具 · Codex & ChatGPT 共享配额测算</span>
+      <h1>2027 ChatGPT Pro 100 (5x) vs Pro 200 (20x) 与 Codex 额度升级测算</h1>
+      <p>ChatGPT 桌面端合并 Chat / Work / Codex 共享配额池后，Plus 经常在 5 小时窗口内触发限流。下方纯本地计算器可按你的每日编码与长文档强度，直接给出最省钱档位与 2027 全网透明比价。</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://china-models.com/pricing?utm_source=github&utm_medium=referral&utm_campaign=sprint27&utm_content=gh_2701_pro_calc">查看 2027 原账号升级价目表</a>
+        <a class="btn btn-ghost" href="https://china-models.com/tutorials/chatgpt-pro-work-choice?utm_source=github&utm_medium=referral&utm_campaign=sprint27&utm_content=gh_2701_pro_calc">阅读 Pro 5x/20x 深度选档教程</a>
+      </div>
+    </header>
+
+    <section class="card" id="tool">
+      
+<h2>在线交互工具：Codex / ChatGPT 共享额度与档位测算器</h2>
+<p class="muted">纯浏览器本地计算，不上传任何账号信息。按你的真实日工作流调整滑块即可估算 5 小时共享窗口占比与推荐月档位。</p>
+<div class="grid-2" style="margin-top:14px;">
+  <div>
+    <div class="field">
+      <label for="tasks">每日 Codex 编程 / 重构任务轮次（次/天）：<span id="v_tasks">25</span></label>
+      <input id="tasks" type="range" min="5" max="150" step="5" value="25">
+    </div>
+    <div class="field">
+      <label for="work">每日 ChatGPT Work / 长文档分析次数（次/天）：<span id="v_work">8</span></label>
+      <input id="work" type="range" min="0" max="60" step="2" value="8">
+    </div>
+    <div class="field">
+      <label for="model">主力模型与推理档位</label>
+      <select id="model">
+        <option value="1.0">常规混用（轻量模型写 + 高阶模型复核）</option>
+        <option value="1.8" selected>重度高阶推理（Astra High / 深度重构）</option>
+        <option value="2.6">连续长上下文 + Persistent 后台任务</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="invoice">是否需要国内增值税电子普票（公司报销）</label>
+      <select id="invoice">
+        <option value="0">个人自费（不含票）</option>
+        <option value="1" selected>企业/团队报销（含 1% 数电普票）</option>
+      </select>
+    </div>
+  </div>
+  <div class="result-box" aria-live="polite">
+    <span class="pill-ok" id="rec_badge">推荐档位</span>
+    <div class="kpi" id="rec_tier">ChatGPT Pro 100 (5x)</div>
+    <div id="rec_price" style="font-weight:700;margin-bottom:8px;">¥850 / 月（含 1% 数电普票）</div>
+    <div class="muted" id="rec_reason"></div>
+    <div style="margin-top:12px;font-size:13px;" id="rec_savings"></div>
+  </div>
+</div>
+
+    </section>
+
+    <section class="card" id="compare">
+      <h2>2027 ChatGPT Plus / Pro 100 (5x) / Pro 200 (20x) 透明比价与开票基准</h2>
+      
+<div class="table-shell">
+  <table class="responsive">
+    <thead>
+      <tr>
+        <th>2027 订阅档位（按月原号开通）</th>
+        <th>主流竞品裸价参考</th>
+        <th>Steadflow 不含票价</th>
+        <th>Steadflow 含数电普票价</th>
+        <th>核验与履约亮点</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-label="订阅档位"><strong>ChatGPT Plus（月）</strong></td>
+        <td data-label="主流竞品裸价">¥165 – ¥190</td>
+        <td data-label="不含票价"><strong>¥160 / 月</strong></td>
+        <td data-label="含数电普票"><strong>¥180 / 月</strong></td>
+        <td data-label="履约亮点">本人原账号免密覆盖开通，保留历史记录</td>
+      </tr>
+      <tr class="highlight">
+        <td data-label="订阅档位"><strong>ChatGPT Pro 100（5x / 月）</strong></td>
+        <td data-label="主流竞品裸价">¥870 – ¥890</td>
+        <td data-label="不含票价"><strong>¥800 / 月</strong></td>
+        <td data-label="含数电普票"><strong>¥850 / 月</strong></td>
+        <td data-label="履约亮点">含票仍比竞品裸价低 ¥20–¥40，适合主力 Codex</td>
+      </tr>
+      <tr class="highlight">
+        <td data-label="订阅档位"><strong>ChatGPT Pro 200（20x / 月）</strong></td>
+        <td data-label="主流竞品裸价">¥1,560 – ¥1,680</td>
+        <td data-label="不含票价"><strong>¥1,280 / 月</strong></td>
+        <td data-label="含数电普票"><strong>¥1,360 / 月</strong></td>
+        <td data-label="履约亮点">含票仍比竞品裸价省 ¥200–¥320；<strong>新老客无限制正常履约</strong></td>
+      </tr>
+      <tr>
+        <td data-label="订阅档位"><strong>企业多席位按月合并开票</strong></td>
+        <td data-label="主流竞品裸价">多数不支持或加价高</td>
+        <td data-label="不含票价">按席位实算</td>
+        <td data-label="含数电普票"><strong>合并开一张 1% 电子普票</strong></td>
+        <td data-label="履约亮点">项目名 <code>*生产生活服务*技术服务费</code>，3 工作日内出票，支持对公</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p class="muted" style="margin-top:12px;">
+  保障说明：按月覆盖式开通（不推年付），充值未成功或未到账 <strong>100% 原路全额退款</strong>；企业多席位合并开票与对公转账可先在
+  <a href="https://china-models.com/pricing?utm_source=github&utm_medium=referral&utm_campaign=sprint27&utm_content=gh_2701_pro_calc">Steadflow 2027 套餐透明价目表</a> 核对，或联系客服 QQ <code>1178330318</code>。
+</p>
+
+    </section>
+
+    <section class="card" id="guide">
+      
+<h2>为什么 2027 用 Codex 优先看 Pro 100 (5x) 与 Pro 200 (20x)？</h2>
+<ol class="step-list">
+  <li><strong>共享额度池倍增，避免反复撞 5 小时上限</strong>：Pro 100 提供约 5 倍于 Plus 的共享配额，Pro 200 提供约 20 倍配额；相比频繁买临时额度包或开多个 Plus 来回切号丢上下文，直接在本人原账号按月升档更稳、综合成本更低。</li>
+  <li><strong>2027 全网透明价差核验</strong>：Steadflow 当前 Pro 100 含票 ¥850/月（不含票 ¥800）、Pro 200 含票 ¥1,360/月（不含票 ¥1,280），<strong>含国内正规增值税电子普票后依然低于主流竞品裸价</strong>，且 Pro 200 新老客无限制正常履约。</li>
+  <li><strong>防双扣与省额度习惯</strong>：升级前先在原渠道（网页 Billing 或 iPhone App Store 订阅）关闭自动续费；日常用轻量模型起草 + 高阶模型最终审校，并通过 Projects 隔离长上下文防止双倍缓存耗额。</li>
+</ol>
+
+    </section>
+
+    <section class="card" id="faq">
+      <h2>常见问题（2027 实测更新）</h2>
+      <div class="faq-item"><strong>Pro 100 (5x) 和 Pro 200 (20x) 可以直接充到我原来的 ChatGPT 账号吗？</strong><div class="muted">可以。全程本人原账号免密覆盖开通，原有聊天记录、Projects 与 Codex 历史完整保留，不需要共享号或拼车号。</div></div>
+<div class="faq-item"><strong>Pro 200 (20x) 新客户有限购吗？</strong><div class="muted">没有限制。2027 现行规则确认 Pro 200 纯新客与老客均可无限制正常开通，不含票 ¥1,280/月，含票 ¥1,360/月。</div></div>
+<div class="faq-item"><strong>充值未成功或未到账怎么处理？</strong><div class="muted">按月覆盖式开通，如出现充值未成功或未到账，承诺 100% 原路全额退款。</div></div>
+    </section>
+
+    <section class="card">
+      <h2>延伸工具与权威中文参考文档</h2>
+      <ul class="step-list">
+        <li><a href="https://china-models.com/pricing?utm_source=github&utm_medium=referral&utm_campaign=sprint27&utm_content=gh_2701_pro_calc">2027 ChatGPT Plus / Pro 100 / Pro 200 官方透明价目表与自助开通</a></li>
+<li><a href="https://china-models.com/services/subscription-recharge?utm_source=github&utm_medium=referral&utm_campaign=sprint27&utm_content=gh_2701_pro_calc">原账号免密订阅代充服务详情与履约保障</a></li>
+<li><a href="https://china-models.com/tutorials/chatgpt-pro-work-choice?utm_source=github&utm_medium=referral&utm_campaign=sprint27&utm_content=gh_2701_pro_calc">2027 ChatGPT Pro 100/200 (5x/20x) 价格对比与选档指南</a></li>
+<li><a href="https://china-models.com/tutorials/codex-subscription-recharge-guide?utm_source=github&utm_medium=referral&utm_campaign=sprint27&utm_content=gh_2701_pro_calc">2027 Codex 额度充值与 Pro 5x/20x 订阅升级指南</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>纯前端离线工具 · 0 数据上传 · 更新日期：2026-12-29</span>
+      <span>关联文档：<a href="https://china-models.com/pricing?utm_source=github&utm_medium=referral&utm_campaign=sprint27&utm_content=gh_2701_pro_calc">Steadflow 官网价目与开票说明</a></span>
+    </footer>
+  </div>
+  <script>
+(function(){
+  const $ = id => document.getElementById(id);
+  function calc(){
+    const tasks = Number($('tasks').value);
+    const work = Number($('work').value);
+    const mult = Number($('model').value);
+    const inv = $('invoice').value === '1';
+    $('v_tasks').textContent = tasks;
+    $('v_work').textContent = work;
+    const score = (tasks * 1.4 + work * 1.1) * mult;
+    let tier, price, compMin, compMax, badge, reason;
+    if (score <= 35) {
+      tier = 'ChatGPT Plus（月）';
+      price = inv ? 180 : 160;
+      compMin = 165; compMax = 190;
+      badge = '轻度日常够用';
+      reason = '当前日负载指数 ' + Math.round(score) + '，单月 Plus 基本不会频繁触发 5 小时限流。';
+    } else if (score <= 125) {
+      tier = 'ChatGPT Pro 100（5x / 月）';
+      price = inv ? 850 : 800;
+      compMin = 870; compMax = 890;
+      badge = '开发者性价比首选';
+      reason = '当前日负载指数 ' + Math.round(score) + '，Plus 极易在高峰期中断 Codex 任务；Pro 100 的 5x 共享配额可覆盖绝大多数全职单人开发。';
+    } else {
+      tier = 'ChatGPT Pro 200（20x / 月）';
+      price = inv ? 1360 : 1280;
+      compMin = 1560; compMax = 1680;
+      badge = '重度 Codex / 高并发刚需';
+      reason = '当前日负载指数 ' + Math.round(score) + '，重度长上下文与高阶推理推荐直接上 Pro 200（20x），新老客均无限制正常履约。';
+    }
+    const saveLow = Math.max(0, compMin - price);
+    const saveHigh = Math.max(0, compMax - price);
+    $('rec_badge').textContent = badge;
+    $('rec_tier').textContent = tier;
+    $('rec_price').textContent = '¥' + price.toLocaleString() + ' / 月（' + (inv ? '含 1% 增值税电子普票' : '不含票裸价') + '）';
+    $('rec_reason').textContent = reason;
+    $('rec_savings').innerHTML = '对比主流竞品裸价（¥' + compMin + '–¥' + compMax + '）：<strong>每月可省 ¥' + saveLow + ' – ¥' + saveHigh + '</strong>' + (inv ? '，且额外包含正规国内电子普票。' : '。');
+  }
+  ['tasks','work','model','invoice'].forEach(id => $(id).addEventListener('input', calc));
+  calc();
+})();
+</script>
+</body>
+</html>
