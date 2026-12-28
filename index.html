@@ -115,14 +115,14 @@ footer { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border
       <label for="invoice">是否需要国内增值税电子普票（公司报销）</label>
       <select id="invoice">
         <option value="0">个人自费（不含票）</option>
-        <option value="1" selected>企业/团队报销（含 1% 数电普票）</option>
+        <option value="1" selected>企业/团队报销（含数电普票）</option>
       </select>
     </div>
   </div>
   <div class="result-box" aria-live="polite">
     <span class="pill-ok" id="rec_badge">推荐档位</span>
     <div class="kpi" id="rec_tier">ChatGPT Pro 100 (5x)</div>
-    <div id="rec_price" style="font-weight:700;margin-bottom:8px;">¥850 / 月（含 1% 数电普票）</div>
+    <div id="rec_price" style="font-weight:700;margin-bottom:8px;">¥850 / 月（含数电普票）</div>
     <div class="muted" id="rec_reason"></div>
     <div style="margin-top:12px;font-size:13px;" id="rec_savings"></div>
   </div>
@@ -170,7 +170,7 @@ footer { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border
         <td data-label="订阅档位"><strong>企业多席位按月合并开票</strong></td>
         <td data-label="主流竞品裸价">多数不支持或加价高</td>
         <td data-label="不含票价">按席位实算</td>
-        <td data-label="含数电普票"><strong>合并开一张 1% 电子普票</strong></td>
+        <td data-label="含数电普票"><strong>合并开一张数电电子普票</strong></td>
         <td data-label="履约亮点">项目名 <code>*生产生活服务*技术服务费</code>，3 工作日内出票，支持对公</td>
       </tr>
     </tbody>
@@ -251,7 +251,7 @@ footer { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border
     const saveHigh = Math.max(0, compMax - price);
     $('rec_badge').textContent = badge;
     $('rec_tier').textContent = tier;
-    $('rec_price').textContent = '¥' + price.toLocaleString() + ' / 月（' + (inv ? '含 1% 增值税电子普票' : '不含票裸价') + '）';
+    $('rec_price').textContent = '¥' + price.toLocaleString() + ' / 月（' + (inv ? '含国内数电增值税电子普票' : '不含票裸价') + '）';
     $('rec_reason').textContent = reason;
     $('rec_savings').innerHTML = '对比主流竞品裸价（¥' + compMin + '–¥' + compMax + '）：<strong>每月可省 ¥' + saveLow + ' – ¥' + saveHigh + '</strong>' + (inv ? '，且额外包含正规国内电子普票。' : '。');
   }
