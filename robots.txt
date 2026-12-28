@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://steadflow.github.io/codex-quota-calculator/sitemap.xml
